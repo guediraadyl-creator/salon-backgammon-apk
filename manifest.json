@@ -1,0 +1,15 @@
+{
+ "name": "Salon Backgammon",
+ "short_name": "Backgammon",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#0d0809",
+ "theme_color": "#0d0809",
+ "icons": [
+  {
+   "src": "img/icone.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

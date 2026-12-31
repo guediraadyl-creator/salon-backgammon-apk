@@ -1,0 +1,51 @@
+/* lexique des jeux de tables : français, anglais, sens */
+const GLOSS=[
+['Ambesas, bezet','snake eyes, ace-ace','Le double 1.'],
+['Arrière (pions arrière)','back checkers, runners','Vos pions les plus éloignés de la maison.'],
+['As','ace','La face 1 d’un dé ; aussi la dernière flèche avant la sortie.'],
+['Backgammon','backgammon','Nom du jeu, et victoire triple : le perdant n’a rien sorti et garde un pion sur la barre ou chez le gagnant.'],
+['Barre','bar','La séparation centrale, où attendent les pions frappés.'],
+['Bloc, porte, flèche faite','made point, block, anchor','Une flèche tenue par deux pions ou plus.'],
+['Ancre','anchor','Flèche que vous tenez dans le jan adverse : un refuge.'],
+['Blot, pion isolé, découvert','blot','Un pion seul sur sa flèche : il peut être frappé.'],
+['Bouchon, mur, prime','prime, six-prime','Six flèches occupées de suite : on ne peut pas les franchir.'],
+['Carmes','double four, carmes','Le double 4.'],
+['Coin de repos','coin (resting corner)','Au trictrac, la flèche 12, qu’on prend avec deux pions à la fois.'],
+['Cornet','dice cup','Le gobelet pour lancer les dés.'],
+['Couvrir','cover a blot','Ajouter un pion à un pion isolé.'],
+['Course','race, running game','Phase où les deux camps ne peuvent plus se frapper.'],
+['Crawford','Crawford game','La partie jouée sans videau quand un joueur arrive à un point du match.'],
+['Dame, pion','checker, man, piece','La pièce que l’on déplace.'],
+['Découvrir','expose a blot','Laisser un pion seul.'],
+['Décompte (pips)','pip count','Nombre total de cases à parcourir pour tout sortir.'],
+['Doublet, double','doubles, doublet','Deux dés identiques.'],
+['Doubler','double','Proposer de multiplier la valeur de la partie par deux.'],
+['École','école','Au trictrac, points oubliés ou mal comptés, que l’adversaire peut prendre.'],
+['Flèche, case','point','Chacun des 24 triangles du plateau.'],
+['Frapper, battre','hit, knock off','Envoyer un pion isolé adverse sur la barre.'],
+['Gammon, mars','gammon','Victoire double : le perdant n’a sorti aucun pion.'],
+['Jacoby (règle)','Jacoby rule','En jeu à l’argent, gammon et backgammon ne comptent que si le videau a tourné.'],
+['Jan','table, quadrant','Un quart du plateau (six flèches). Jan intérieur : la maison.'],
+['Jan de retour','return table','Au trictrac, le quart où l’on finit avant de sortir.'],
+['Lancer, coup de dés','roll, throw','Le jet des deux dés.'],
+['Marque, point de match','match point','Les matchs se jouent en un nombre de points.'],
+['Piéger, clouer','pin','Dans certains jeux (Plakoto), bloquer un pion adverse en se posant dessus.'],
+['Postillon','courier, postilion','Au jacquet, le premier pion, qui ouvre la route.'],
+['Quine','double five, quines','Le double 5.'],
+['Repos','rest','Halte sur la flèche intermédiaire quand un pion joue les deux dés.'],
+['Sonnez','boxcars, sonnez','Le double 6.'],
+['Sortir','bear off','Retirer ses pions du plateau.'],
+['Talon','talon, starting point','La flèche de départ au jacquet et au trictrac.'],
+['Ternes','double three, ternes','Le double 3.'],
+['Trou','trou (hole)','Au trictrac, 12 points ; 12 trous gagnent la partie.'],
+['Bredouille','bredouille','Au trictrac, trou gagné sans que l’adversaire ait marqué : il compte double.'],
+['Tables','tables games','La famille de jeux à laquelle appartiennent backgammon, jacquet et trictrac.'],
+['Videau','doubling cube','Le dé marqué 2, 4, 8… qui porte la mise.'],
+['Beaver','beaver','Redoubler aussitôt après avoir été doublé, en gardant le videau (jeu à l’argent).'],
+['Gaffe','blunder','Grosse erreur de jeu.']];
+GLOSS.push(['Jeu arrière','back game','Garder des flèches chez l’adversaire pour le frapper tard.'],['Rentrer','enter, come in','Faire revenir un pion de la barre.'],['Ouverture','opening roll','Le premier lancer, qui décide qui commence.']);
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function showGloss(){const l=GLOSS.slice().sort((a,b)=>a[0].localeCompare(b[0],'fr'));
+ modal('Lexique',`<input id="gq" placeholder="Chercher un mot (français ou anglais)" aria-label="Chercher un mot"><div id="gl"></div>`);
+ const show=()=>{const q=fold($('gq').value.trim()),r=l.filter(g=>fold(g.join(' ')).includes(q));$('gl').innerHTML=r.map(([f,e,d])=>`<p style="margin:0 0 10px"><b>${f}</b> <i class="lab">${e}</i><br>${d}</p>`).join('')||'<p class="lab">Aucun mot trouvé.</p>'};
+ $('gq').oninput=show;show()}
